@@ -52,3 +52,27 @@ document.querySelectorAll("td.lead").forEach((cell) => {
     cell.style.setProperty("--w", `${pct}%`);
   }
 });
+
+// Metric headers (marked with an arrow) sort their table; a second click reverses.
+document.querySelectorAll("table").forEach((table) => {
+  const tbody = table.tBodies[0];
+  table.querySelectorAll("th").forEach((th, col) => {
+    const label = th.textContent;
+    if (!/[↑↓]/.test(label)) {
+      return;
+    }
+    th.classList.add("sortable");
+    th.addEventListener("click", () => {
+      const current = th.getAttribute("aria-sort");
+      // First click puts the better end first: higher for up-arrow metrics, lower for down-arrow.
+      const desc = current ? current === "ascending" : label.includes("↑");
+      table.querySelectorAll("th[aria-sort]").forEach((h) => h.removeAttribute("aria-sort"));
+      th.setAttribute("aria-sort", desc ? "descending" : "ascending");
+      const rows = [...tbody.rows].sort((a, b) => {
+        const d = parseFloat(a.cells[col].textContent) - parseFloat(b.cells[col].textContent);
+        return desc ? -d : d;
+      });
+      tbody.append(...rows);
+    });
+  });
+});

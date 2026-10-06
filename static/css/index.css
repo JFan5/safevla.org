@@ -840,6 +840,21 @@ tbody tr:hover {
   background-color: #e9eef6;
 }
 
+th.sortable,
+th.sortable abbr {
+  cursor: pointer;
+  user-select: none;
+}
+
+th.sortable:hover,
+th[aria-sort] {
+  color: #fff;
+}
+
+th[aria-sort] {
+  box-shadow: -1px 0 0 var(--ink), 1px 0 0 var(--ink), inset 0 -3px 0 rgba(255, 255, 255, 0.7);
+}
+
 th:first-child,
 td:first-child,
 th:nth-child(2),
