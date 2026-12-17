@@ -253,6 +253,14 @@ h1 em {
   font-size: 1.15rem;
 }
 
+.hero-authors .hero-venue {
+  color: var(--vermilion-deep);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-top: 10px;
+}
+
 .hero-copy {
   color: var(--muted);
   font-size: 1rem;
